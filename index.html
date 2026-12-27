@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visharam Welfare Educational &amp; Charitable Trust (MVS) | Regd.06/2026</title>
+    <meta name="description" content="Official website of Visharam Welfare Educational & Charitable Trust (MVS) / Visharam Welfare Association, ESTD: 2024, Regd.06/2026, Melvisharam, Ranipet District, Tamil Nadu. Support education, healthcare, and community welfare via zero-fee UPI.">
+
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        trust: {
+                            blue: '#0072BC',
+                            navy: '#004E85',
+                            ice: '#F4F9FC',
+                            green: '#22992E',
+                            darkGreen: '#167020',
+                            softGreen: '#F2FAF3',
+                            red: '#D9232A',
+                            softRed: '#FDF2F2',
+                            brown: '#7A4438',
+                            softBrown: '#F7F1EF',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --trust-blue: #0072BC;
+            --trust-navy: #004E85;
+            --trust-green: #22992E;
+            --trust-red: #D9232A;
+            --trust-brown: #7A4438;
+            --bg-ice: #F4F9FC;
+            --bg-green: #F2FAF3;
+        }
+
+        /* Subtle seal ring motif in hero background */
+        .seal-ring {
+            border-radius: 9999px;
+            pointer-events: none;
+        }
+
+        /* Gentle floating animation for the hero official logo card */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: gentleFloat 5s ease-in-out infinite;
+        }
+
+        /* Subtle pulse ring on primary Donate button */
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(34, 153, 46, 0.45); }
+            70% { box-shadow: 0 0 0 14px rgba(34, 153, 46, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 153, 46, 0); }
+        }
+        .btn-pulse {
+            animation: pulseRing 2.6s infinite;
+        }
+
+        /* Scroll-reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.scale-in {
+            transform: scale(0.95) translateY(16px);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Preset amount button active state */
+        .amount-pill.active {
+            border-color: var(--trust-green);
+            background-color: #EDF7EE;
+            color: #167020;
+            box-shadow: 0 4px 12px -2px rgba(34, 153, 46, 0.25);
+        }
+
+        /* Animated FAQ accordion content */
+        .faq-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.32s ease;
+        }
+        .faq-item.open .faq-answer {
+            grid-template-rows: 1fr;
+        }
+        .faq-answer-inner {
+            overflow: hidden;
+        }
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased selection:bg-trust-blue selection:text-white">
+
+    <!-- =====================================================================
+         TRUST CONFIGURATION (Update when permanent trust bank UPI is ready)
+         NOTE: Personal UPI ID is kept only in JS to power the upi://pay link
+         and dynamic QR code; it is NOT printed on the visible webpage.
+         ===================================================================== -->
+    <script>
+        const TRUST_CONFIG = {
+            trustName: "Visharam Welfare Educational & Charitable Trust",
+            aliasName: "Visharam Welfare Association",
+            shortMark: "MVS",
+            estd: "2024",
+            regNo: "Regd.06/2026",
+            upiId: "niyamathullahm7-1@okaxis",
+            payeeName: "Visharam Welfare Educational & Charitable Trust",
+            currency: "INR",
+            maxAmount: 1999,
+            defaultAmount: 500,
+            defaultNote: "Trust Donation",
+            location: "Melvisharam, Ranipet District, Tamil Nadu"
+        };
+    </script>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-xs sm:max-w-sm"></div>
+
+    <!-- Top Logo-Color Accent Bar -->
+    <div class="w-full h-1.5 flex">
+        <div class="w-1/4 bg-trust-brown"></div>
+        <div class="w-1/4 bg-trust-red"></div>
+        <div class="w-1/4 bg-trust-blue"></div>
+        <div class="w-1/4 bg-trust-green"></div>
+    </div>
+
+    <!-- 1. STICKY RESPONSIVE NAVBAR -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand with exact uncropped logo.jpg -->
+                <a href="#home" class="flex items-center gap-3 group min-w-0">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 flex items-center justify-center bg-white rounded-xl p-0.5">
+                        <img
+                            src="logo.jpg"
+                            alt="Visharam Welfare Educational & Charitable Trust Official Logo"
+                            class="w-full h-full object-contain"
+                        />
+                    </div>
+                    <div class="min-w-0">
+                        <span class="block font-heading font-extrabold text-sm sm:text-base lg:text-lg text-trust-blue leading-tight truncate group-hover:text-trust-navy transition-colors">
+                            Visharam Welfare Educational &amp; Charitable Trust
+                        </span>
+                        <span class="flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-trust-brown mt-0.5">
+                            <span class="text-trust-green font-bold">MVS</span>
+                            <span>&bull;</span>
+                            <span>Regd.06/2026</span>
+                            <span class="hidden sm:inline">&bull; ESTD : 2024</span>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-6 shrink-0">
+                    <a href="#home" class="text-sm font-medium text-slate-700 hover:text-trust-blue transition-colors">Home</a>
+                    <a href="#pillars" class="text-sm font-medium text-slate-700 hover:text-trust-blue transition-colors">About</a>
+                    <a href="#story" class="text-sm font-medium text-slate-700 hover:text-trust-blue transition-colors">Our Story</a>
+                    <a href="#pillars" class="text-sm font-medium text-slate-700 hover:text-trust-blue transition-colors">Pillars</a>
+                    <a href="#faq" class="text-sm font-medium text-slate-700 hover:text-trust-blue transition-colors">FAQ</a>
+                    <a href="#donate" class="inline-flex items-center gap-2 bg-trust-green hover:bg-trust-darkGreen text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-sm transition-all transform hover:-translate-y-0.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                        <span>Donate</span>
+                    </a>
+                </nav>
+
+                <!-- Mobile Quick Action & Hamburger Menu -->
+                <div class="flex items-center gap-2 lg:hidden shrink-0">
+                    <a href="#donate" class="bg-trust-green hover:bg-trust-darkGreen text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm">
+                        Donate
+                    </a>
+                    <button id="mobile-menu-btn" type="button" class="p-2 rounded-lg text-slate-700 hover:bg-trust-ice focus:outline-none" aria-label="Toggle navigation menu" aria-expanded="false">
+                        <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-md">
+            <a href="#home" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-trust-ice hover:text-trust-blue">Home</a>
+            <a href="#pillars" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-trust-ice hover:text-trust-blue">About &amp; Pillars</a>
+            <a href="#story" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-trust-ice hover:text-trust-blue">Our Story &amp; Vision</a>
+            <a href="#transparency" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-trust-ice hover:text-trust-blue">Transparency</a>
+            <a href="#donate" class="block px-3 py-2.5 rounded-lg text-sm font-bold text-trust-darkGreen bg-trust-softGreen">Donate via UPI (₹0 Fee)</a>
+            <a href="#support" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-trust-ice hover:text-trust-blue">How You Can Support</a>
+            <a href="#faq" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-trust-ice hover:text-trust-blue">FAQ</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-white via-trust-ice to-trust-softGreen py-14 sm:py-20 lg:py-24 border-b border-slate-200/70">
+        <!-- Decorative Seal Rings -->
+        <div class="seal-ring absolute -top-24 -right-24 w-96 h-96 border-[2px] border-trust-brown/15"></div>
+        <div class="seal-ring absolute -top-16 -right-16 w-80 h-80 border-[2px] border-trust-red/15"></div>
+        <div class="seal-ring absolute -bottom-28 -left-28 w-80 h-80 border-[2px] border-trust-green/15"></div>
+        <div class="seal-ring absolute -bottom-20 -left-20 w-64 h-64 border-[2px] border-trust-blue/15"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6 reveal">
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-4 py-1.5 rounded-full bg-white border border-trust-green/40 shadow-sm text-xs sm:text-sm font-bold text-trust-brown">
+                        <span class="text-trust-green">&#9733;</span>
+                        <span>ESTD : 2024</span>
+                        <span class="text-trust-red">|</span>
+                        <span class="text-trust-blue">Regd.06/2026</span>
+                        <span class="text-trust-green">&#9733;</span>
+                    </div>
+
+                    <h1 class="font-heading text-3xl sm:text-5xl font-extrabold text-trust-navy tracking-tight leading-tight">
+                        Serving Humanity Through <span class="text-trust-blue">Education</span>, <span class="text-trust-green">Care</span> &amp; <span class="text-trust-brown">Unity</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        <strong>Visharam Welfare Educational &amp; Charitable Trust (MVS)</strong> — also known as <strong>Visharam Welfare Association</strong> — empowers underserved families in Melvisharam, Ranipet District, Tamil Nadu through scholarships, medical aid, and grassroots community welfare.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#donate" class="btn-pulse w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-trust-green hover:bg-trust-darkGreen text-white font-bold px-8 py-4 rounded-xl shadow-md transition-all transform hover:-translate-y-0.5 text-base">
+                            <span>Donate Now</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
+                        </a>
+                        <a href="#story" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl bg-white hover:bg-trust-ice border-2 border-trust-blue text-trust-blue font-bold transition-all transform hover:-translate-y-0.5 text-base">
+                            Our Story
+                        </a>
+                    </div>
+
+                    <!-- 3 Trust Highlights -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                        <span class="inline-flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-trust-green"></span>
+                            Direct to Trust
+                        </span>
+                        <span class="inline-flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-trust-blue"></span>
+                            ₹0 UPI Fee
+                        </span>
+                        <span class="inline-flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-trust-red"></span>
+                            Verified Initiatives
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right Official Logo Showcase Card (Floating) -->
+                <div class="lg:col-span-5 flex justify-center reveal scale-in delay-200">
+                    <div class="animate-float relative bg-white p-6 sm:p-8 rounded-3xl shadow-xl border-2 border-trust-brown/20 max-w-sm w-full text-center">
+                        <div class="w-20 h-1 bg-trust-red rounded-full mx-auto mb-5"></div>
+                        <div class="w-56 h-56 sm:w-64 sm:h-64 mx-auto flex items-center justify-center bg-white p-1">
+                            <img
+                                src="logo.jpg"
+                                alt="Visharam Welfare Educational & Charitable Trust Official Logo"
+                                class="w-full h-full object-contain"
+                            />
+                        </div>
+                        <p class="text-xs font-medium text-slate-500 mt-5 pt-4 border-t border-slate-100">
+                            Melvisharam, Ranipet District, Tamil Nadu &bull; Regd.06/2026
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FOUR CORE PILLARS -->
+    <section id="pillars" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+                <span class="inline-block text-trust-green font-bold text-xs sm:text-sm uppercase tracking-widest bg-trust-softGreen px-3.5 py-1 rounded-full">
+                    Our Four Core Pillars
+                </span>
+                <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-trust-navy mt-3">
+                    Inspired by Every Symbol in Our Emblem
+                </h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg leading-relaxed">
+                    Each icon inside the official laurel wreath represents a core commitment that guides our work and monthly community contributions.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+                <!-- Educational Access -->
+                <div class="reveal group bg-trust-ice hover:bg-white rounded-2xl p-6 sm:p-7 border border-trust-blue/20 hover:border-trust-blue shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-trust-blue text-white flex items-center justify-center mb-5 shadow-md shadow-trust-blue/20 group-hover:scale-105 transition-transform">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-trust-navy mb-2">Educational Access</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Providing scholarships, learning materials, fee support, and mentorship to children from underprivileged backgrounds.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-trust-blue/15 text-xs font-bold text-trust-blue uppercase tracking-wider">
+                        Scholarships &amp; Books
+                    </div>
+                </div>
+
+                <!-- Social Welfare -->
+                <div class="reveal delay-100 group bg-trust-softBrown hover:bg-white rounded-2xl p-6 sm:p-7 border border-trust-brown/20 hover:border-trust-brown shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-trust-brown text-white flex items-center justify-center mb-5 shadow-md shadow-trust-brown/20 group-hover:scale-105 transition-transform">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-trust-brown mb-2">Social Welfare</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Supporting vulnerable groups, including women, the elderly, and differently-abled individuals, through relief and essential aid.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-trust-brown/15 text-xs font-bold text-trust-brown uppercase tracking-wider">
+                        Unity &amp; Family Support
+                    </div>
+                </div>
+
+                <!-- Community Health -->
+                <div class="reveal delay-200 group bg-trust-softRed hover:bg-white rounded-2xl p-6 sm:p-7 border border-trust-red/20 hover:border-trust-red shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-trust-red text-white flex items-center justify-center mb-5 shadow-md shadow-trust-red/20 group-hover:scale-105 transition-transform">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 11v6m-3-3h6" />
+                            </svg>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-slate-900 mb-2">Community Health</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Organizing medical camps, health awareness drives, essential medicines, and nutritional support in local communities.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-trust-red/15 text-xs font-bold text-trust-red uppercase tracking-wider">
+                        Camps &amp; Medical Aid
+                    </div>
+                </div>
+
+                <!-- Sustainable Empowerment -->
+                <div class="reveal delay-300 group bg-trust-softGreen hover:bg-white rounded-2xl p-6 sm:p-7 border border-trust-green/25 hover:border-trust-green shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-trust-green text-white flex items-center justify-center mb-5 shadow-md shadow-trust-green/20 group-hover:scale-105 transition-transform">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 0c0-3.5 3-6 7-6 0 4-2.5 7-7 7zm0 0c0-3.5-3-6-7-6 0 4 2.5 7 7 7z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10" />
+                            </svg>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-trust-darkGreen mb-2">Sustainable Empowerment</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Promoting green plantation drives, clean environments, and self-reliant livelihood growth for long-term impact.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-trust-green/20 text-xs font-bold text-trust-green uppercase tracking-wider">
+                        Growth &amp; Green Drives
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. OUR STORY & VISION (4-Part Narrative & Vertical Timeline) -->
+    <section id="story" class="py-16 sm:py-24 bg-trust-ice border-y border-trust-blue/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+                <span class="inline-block text-trust-blue font-bold text-xs sm:text-sm uppercase tracking-widest bg-white px-3.5 py-1 rounded-full border border-trust-blue/20">
+                    Our Story &amp; Vision
+                </span>
+                <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-trust-navy mt-3">
+                    Rooted in Compassion, Built for Lasting Impact
+                </h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg leading-relaxed">
+                    From grassroots beginnings in Melvisharam to a registered trust serving our community with dignity and transparency.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                <!-- Left Column: Parts 1, 2 & 4 -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Part 1 -->
+                    <div class="reveal bg-white rounded-2xl p-6 sm:p-7 border border-trust-blue/15 shadow-sm hover:shadow-md transition-all">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-8 h-8 rounded-lg bg-trust-blue text-white font-heading font-bold text-sm flex items-center justify-center shrink-0">1</span>
+                            <h3 class="font-heading text-xl font-bold text-trust-navy">Foundation &amp; Early Beginnings</h3>
+                        </div>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            <strong>Visharam Welfare Educational &amp; Charitable Trust</strong> was established in <strong>2024</strong> by <em>[Founder Name(s)]</em> in <strong>Melvisharam, Ranipet District, Tamil Nadu</strong>. Registered under the Indian Trusts Act (<strong>Regd. 06/2026</strong>), the trust was born out of a shared vision to bridge critical gaps in education, healthcare, and community welfare for underserved families. What began as a grassroots effort with dedicated local volunteers quickly gained support from educators, philanthropists, and community leaders.
+                        </p>
+                    </div>
+
+                    <!-- Part 2 -->
+                    <div class="reveal delay-100 bg-white rounded-2xl p-6 sm:p-7 border border-trust-green/20 shadow-sm hover:shadow-md transition-all">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-8 h-8 rounded-lg bg-trust-green text-white font-heading font-bold text-sm flex items-center justify-center shrink-0">2</span>
+                            <h3 class="font-heading text-xl font-bold text-trust-darkGreen">Core Mission &amp; Guiding Values</h3>
+                        </div>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-4">
+                            From its inception, the trust has operated on the belief that sustainable social change starts with empowerment. Its foundational pillars focus on:
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-2 h-2 rounded-full bg-trust-blue mt-2 shrink-0"></span>
+                                <span><strong class="text-trust-navy">Educational Access:</strong> Scholarships, learning materials, and mentorship for children from underprivileged backgrounds.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-2 h-2 rounded-full bg-trust-brown mt-2 shrink-0"></span>
+                                <span><strong class="text-trust-brown">Social Welfare:</strong> Supporting women, the elderly, and differently-abled individuals through livelihood and relief programs.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-2 h-2 rounded-full bg-trust-red mt-2 shrink-0"></span>
+                                <span><strong class="text-trust-red">Community Health:</strong> Medical camps, health awareness drives, and nutritional support in rural and semi-urban areas.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-2 h-2 rounded-full bg-trust-green mt-2 shrink-0"></span>
+                                <span><strong class="text-trust-darkGreen">Sustainable Empowerment:</strong> Clean surroundings, tree plantation, and community self-reliance.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Part 4 -->
+                    <div class="reveal delay-200 bg-white rounded-2xl p-6 sm:p-7 border border-trust-brown/20 shadow-sm hover:shadow-md transition-all">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-8 h-8 rounded-lg bg-trust-brown text-white font-heading font-bold text-sm flex items-center justify-center shrink-0">4</span>
+                            <h3 class="font-heading text-xl font-bold text-trust-brown">Present Day &amp; Future Vision</h3>
+                        </div>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            Today, <strong>Visharam Welfare Educational &amp; Charitable Trust (MVS)</strong> stands as a trusted pillar of community service in Melvisharam and surrounding areas of Ranipet District. Driven by dedicated trustees, volunteers, and well-wishers, the organization continues to adapt to evolving social needs—working toward a future where every individual has equal access to quality education, dignity, and opportunity.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Part 3 - Vertical Timeline -->
+                <div class="lg:col-span-5 reveal delay-100">
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 border-2 border-trust-blue/15 shadow-sm">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="w-8 h-8 rounded-lg bg-trust-red text-white font-heading font-bold text-sm flex items-center justify-center shrink-0">3</span>
+                            <h3 class="font-heading text-xl font-bold text-trust-navy">Key Milestones &amp; Growth</h3>
+                        </div>
+
+                        <ol class="relative border-l-2 border-trust-green/35 ml-3 space-y-7">
+                            <li class="ml-6 group">
+                                <span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 bg-trust-blue rounded-full ring-4 ring-white group-hover:scale-110 transition-transform"></span>
+                                <span class="inline-block text-xs font-bold uppercase tracking-wider text-trust-blue bg-trust-ice px-2.5 py-0.5 rounded-full mb-1">2024</span>
+                                <h4 class="font-heading font-bold text-slate-900 text-base">Foundation &amp; First Steps</h4>
+                                <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                                    Established in Melvisharam, Ranipet District by a committed group of local members focused on education and charity.
+                                </p>
+                            </li>
+                            <li class="ml-6 group">
+                                <span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 bg-trust-green rounded-full ring-4 ring-white group-hover:scale-110 transition-transform"></span>
+                                <span class="inline-block text-xs font-bold uppercase tracking-wider text-trust-darkGreen bg-trust-softGreen px-2.5 py-0.5 rounded-full mb-1">[Year]</span>
+                                <h4 class="font-heading font-bold text-slate-900 text-base">Flagship Outreach Programs</h4>
+                                <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                                    Launched free tuition, scholarship drives, and monthly welfare assistance benefiting <em>[Number]</em> students and families.
+                                </p>
+                            </li>
+                            <li class="ml-6 group">
+                                <span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 bg-trust-red rounded-full ring-4 ring-white group-hover:scale-110 transition-transform"></span>
+                                <span class="inline-block text-xs font-bold uppercase tracking-wider text-trust-red bg-trust-softRed px-2.5 py-0.5 rounded-full mb-1">2026</span>
+                                <h4 class="font-heading font-bold text-slate-900 text-base">Official Registration (Regd.06/2026)</h4>
+                                <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                                    Registered under the Indian Trusts Act to strengthen accountability, transparent reporting, and long-term community trust.
+                                </p>
+                            </li>
+                            <li class="ml-6 group">
+                                <span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 bg-trust-brown rounded-full ring-4 ring-white group-hover:scale-110 transition-transform"></span>
+                                <span class="inline-block text-xs font-bold uppercase tracking-wider text-trust-brown bg-trust-softBrown px-2.5 py-0.5 rounded-full mb-1">Future Vision</span>
+                                <h4 class="font-heading font-bold text-slate-900 text-base">12A, 80G &amp; Regional Expansion</h4>
+                                <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                                    Working toward statutory recognitions (12A/80G/NGO Darpan) and expanding initiatives to impact <em>[Total Number]</em> lives.
+                                </p>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TRANSPARENCY & ACCOUNTABILITY -->
+    <section id="transparency" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mx-auto text-center mb-12 reveal">
+                <span class="inline-block text-trust-red font-bold text-xs sm:text-sm uppercase tracking-widest bg-trust-softRed px-3.5 py-1 rounded-full">
+                    Transparency &amp; Accountability
+                </span>
+                <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-trust-navy mt-3">
+                    Every Rupee Goes Where It Matters
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <div class="reveal bg-trust-ice rounded-2xl p-7 border border-trust-blue/20 hover:shadow-lg transition-all transform hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-trust-blue text-white flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-heading text-lg font-bold text-trust-navy mb-2">Direct Zero-Fee Contributions</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Donations use standard UPI deep links with zero payment gateway deductions, ensuring 100% of your contribution supports trust initiatives.
+                    </p>
+                </div>
+
+                <div class="reveal delay-100 bg-trust-softGreen rounded-2xl p-7 border border-trust-green/20 hover:shadow-lg transition-all transform hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-trust-green text-white flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+                    <h3 class="font-heading text-lg font-bold text-trust-darkGreen mb-2">Verified Local Impact</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Every beneficiary student, medical aid request, and community relief kit is verified locally by trustees and volunteers before disbursement.
+                    </p>
+                </div>
+
+                <div class="reveal delay-200 bg-trust-softBrown rounded-2xl p-7 border border-trust-brown/20 hover:shadow-lg transition-all transform hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-trust-brown text-white flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-heading text-lg font-bold text-trust-brown mb-2">Community Governance</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Guided by registered trust norms (Regd.06/2026), income and expense records are reviewed openly among trust members for complete accountability.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. DIRECT ZERO-FEE UPI DONATION SECTION (#donate) -->
+    <section id="donate" class="py-16 sm:py-24 bg-gradient-to-br from-trust-ice via-white to-trust-softGreen border-y border-trust-green/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                <div class="inline-flex items-center gap-2 bg-white border border-trust-green/40 text-trust-darkGreen font-bold text-xs px-4 py-1.5 rounded-full shadow-sm mb-3">
+                    <span class="w-2 h-2 rounded-full bg-trust-green animate-ping"></span>
+                    <span>Temporary Direct UPI Collection &bull; ₹0 Transaction Fee</span>
+                </div>
+                <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-trust-navy">
+                    Make a Contribution Today
+                </h2>
+                <p class="text-slate-600 mt-2.5 text-sm sm:text-base">
+                    Choose an amount up to <strong>₹1,999</strong> and tap below to open Google Pay, PhonePe, Paytm, BHIM, or Amazon Pay directly.
+                </p>
+            </div>
+
+            <div class="reveal bg-white rounded-3xl shadow-xl border-2 border-trust-blue/20 overflow-hidden">
+                <div class="grid grid-cols-1 md:grid-cols-12">
+
+                    <!-- Left: Interactive Amount Selector & Donate Button -->
+                    <div class="md:col-span-7 p-6 sm:p-8 lg:p-10 space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold text-trust-navy mb-3">Select Preset Amount (INR)</label>
+                            <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+                                <button type="button" data-amount="100" class="amount-pill py-3 rounded-xl border-2 border-slate-200 font-heading font-bold text-sm sm:text-base text-slate-700 hover:border-trust-green transition-all">₹100</button>
+                                <button type="button" data-amount="250" class="amount-pill py-3 rounded-xl border-2 border-slate-200 font-heading font-bold text-sm sm:text-base text-slate-700 hover:border-trust-green transition-all">₹250</button>
+                                <button type="button" data-amount="500" class="amount-pill active py-3 rounded-xl border-2 font-heading font-bold text-sm sm:text-base transition-all">₹500</button>
+                                <button type="button" data-amount="1000" class="amount-pill py-3 rounded-xl border-2 border-slate-200 font-heading font-bold text-sm sm:text-base text-slate-700 hover:border-trust-green transition-all">₹1,000</button>
+                                <button type="button" data-amount="1500" class="amount-pill py-3 rounded-xl border-2 border-slate-200 font-heading font-bold text-sm sm:text-base text-slate-700 hover:border-trust-green transition-all">₹1,500</button>
+                                <button type="button" data-amount="1999" class="amount-pill py-3 rounded-xl border-2 border-slate-200 font-heading font-bold text-sm sm:text-base text-slate-700 hover:border-trust-green transition-all">₹1,999</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="custom-amount" class="block text-sm font-bold text-trust-navy mb-2">Or Enter Custom Amount (₹1 – ₹1,999)</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500 font-bold text-lg">₹</span>
+                                <input
+                                    type="number"
+                                    id="custom-amount"
+                                    min="1"
+                                    max="1999"
+                                    step="1"
+                                    value="500"
+                                    inputmode="numeric"
+                                    placeholder="Enter amount (max ₹1,999)"
+                                    class="w-full pl-9 pr-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-trust-blue focus:ring-2 focus:ring-trust-blue/20 outline-none font-heading font-bold text-lg text-slate-900 transition-all"
+                                />
+                            </div>
+                            <!-- Polite Inline Validation Error -->
+                            <p id="amount-error" class="hidden mt-2 text-xs sm:text-sm font-semibold text-trust-red flex items-center gap-1.5">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z" />
+                                </svg>
+                                <span id="amount-error-text">For temporary direct transfers, please enter ₹1,999 or less.</span>
+                            </p>
+                        </div>
+
+                        <!-- Primary Donate Button -->
+                        <a
+                            id="upi-donate-btn"
+                            href="#"
+                            class="btn-pulse w-full inline-flex items-center justify-center gap-2.5 bg-trust-green hover:bg-trust-darkGreen text-white font-heading font-extrabold text-base sm:text-lg py-4 px-6 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5 text-center"
+                        >
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                            <span id="donate-btn-text">Donate Now via UPI (₹500)</span>
+                        </a>
+
+                        <p class="text-xs text-slate-500 text-center leading-relaxed">
+                            On mobile, tapping the button opens your installed UPI app (<strong>Google Pay, PhonePe, Paytm, BHIM, or Amazon Pay</strong>) with zero fees.
+                        </p>
+                    </div>
+
+                    <!-- Right: Live Dynamic QR Code Box (No UPI ID text or mobile number displayed) -->
+                    <div class="md:col-span-5 bg-trust-ice border-t md:border-t-0 md:border-l border-trust-blue/15 p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+                        <span class="text-xs font-bold uppercase tracking-wider text-trust-blue mb-3">Scan on Desktop / Another Phone</span>
+
+                        <div class="bg-white p-3.5 rounded-2xl shadow-md border border-slate-200">
+                            <img
+                                id="upi-qr-img"
+                                src=""
+                                alt="UPI Donation QR Code"
+                                class="w-44 h-44 sm:w-48 sm:h-48 object-contain rounded-lg"
+                            />
+                        </div>
+
+                        <div class="mt-4 space-y-1">
+                            <div class="text-sm font-bold text-trust-navy">
+                                Amount: <span id="qr-amount-label" class="text-trust-green">₹500</span>
+                            </div>
+                            <div class="text-xs text-slate-500">
+                                Supports GPay &bull; PhonePe &bull; Paytm &bull; BHIM
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. HOW YOU CAN SUPPORT -->
+    <section id="support" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mx-auto text-center mb-12 reveal">
+                <span class="inline-block text-trust-green font-bold text-xs sm:text-sm uppercase tracking-widest bg-trust-softGreen px-3.5 py-1 rounded-full">
+                    Get Involved
+                </span>
+                <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-trust-navy mt-3">
+                    How You Can Support
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <div class="reveal bg-white rounded-2xl p-7 border border-slate-200 border-t-4 border-t-trust-green shadow-sm hover:shadow-lg transition-all transform hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-heading text-xl font-bold text-trust-navy mb-2">Monthly Contribution</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Bookmark this page and contribute any comfortable amount each month via zero-fee UPI to sustain scholarships and community relief.
+                        </p>
+                    </div>
+                    <a href="#donate" class="inline-flex items-center justify-center w-full bg-trust-green hover:bg-trust-darkGreen text-white font-bold text-sm py-3 rounded-xl transition-colors">
+                        Contribute Now
+                    </a>
+                </div>
+
+                <div class="reveal delay-100 bg-white rounded-2xl p-7 border border-slate-200 border-t-4 border-t-trust-blue shadow-sm hover:shadow-lg transition-all transform hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-heading text-xl font-bold text-trust-navy mb-2">Volunteer With Us</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Lend your time, mentorship, or coordination skills during local educational drives, health camps, and plantation initiatives in Melvisharam.
+                        </p>
+                    </div>
+                    <a href="#story" class="inline-flex items-center justify-center w-full bg-trust-blue hover:bg-trust-navy text-white font-bold text-sm py-3 rounded-xl transition-colors">
+                        Learn About Our Work
+                    </a>
+                </div>
+
+                <div class="reveal delay-200 bg-white rounded-2xl p-7 border border-slate-200 border-t-4 border-t-trust-brown shadow-sm hover:shadow-lg transition-all transform hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-heading text-xl font-bold text-trust-navy mb-2">Share Our Mission</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Help Visharam Welfare Educational &amp; Charitable Trust reach more compassionate supporters by sharing this page with family and friends.
+                        </p>
+                    </div>
+                    <button type="button" id="share-btn" class="inline-flex items-center justify-center w-full bg-trust-brown hover:bg-trust-navy text-white font-bold text-sm py-3 rounded-xl transition-colors">
+                        Copy Page Link
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. COLLAPSIBLE FAQ ACCORDION -->
+    <section id="faq" class="py-16 sm:py-20 bg-trust-ice border-t border-trust-blue/10">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 reveal">
+                <span class="inline-block text-trust-blue font-bold text-xs sm:text-sm uppercase tracking-widest bg-white px-3.5 py-1 rounded-full border border-trust-blue/20">
+                    Common Questions
+                </span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-trust-navy mt-3">
+                    Frequently Asked Questions
+                </h2>
+            </div>
+
+            <div class="space-y-3 reveal" id="faq-accordion">
+                <!-- FAQ 1 -->
+                <div class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                    <button type="button" class="faq-toggle w-full flex items-center justify-between text-left px-5 py-4 hover:bg-trust-ice/60 transition-colors" aria-expanded="false">
+                        <span class="font-heading font-bold text-sm sm:text-base text-trust-navy">Is there any transaction fee?</span>
+                        <svg class="faq-chevron w-5 h-5 text-trust-blue shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                            No. Standard UPI payments are completely free (₹0 fee). Because this website uses direct UPI intent links instead of a commercial payment gateway, 100% of your contribution goes through without platform deductions.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                    <button type="button" class="faq-toggle w-full flex items-center justify-between text-left px-5 py-4 hover:bg-trust-ice/60 transition-colors" aria-expanded="false">
+                        <span class="font-heading font-bold text-sm sm:text-base text-trust-navy">Which UPI apps work?</span>
+                        <svg class="faq-chevron w-5 h-5 text-trust-blue shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                            All major UPI apps in India work seamlessly, including Google Pay (GPay), PhonePe, Paytm, BHIM, and Amazon Pay. On desktop computers, you can scan the QR code using any of these apps on your phone.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                    <button type="button" class="faq-toggle w-full flex items-center justify-between text-left px-5 py-4 hover:bg-trust-ice/60 transition-colors" aria-expanded="false">
+                        <span class="font-heading font-bold text-sm sm:text-base text-trust-navy">Why is there a ₹1,999 limit right now?</span>
+                        <svg class="faq-chevron w-5 h-5 text-trust-blue shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                            This portal currently uses a temporary direct UPI setup designed for smooth, small monthly contributions up to ₹1,999. Once the trust's permanent bank account details and portal updates are finalized, higher contribution options will be enabled.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                    <button type="button" class="faq-toggle w-full flex items-center justify-between text-left px-5 py-4 hover:bg-trust-ice/60 transition-colors" aria-expanded="false">
+                        <span class="font-heading font-bold text-sm sm:text-base text-trust-navy">How are funds used?</span>
+                        <svg class="faq-chevron w-5 h-5 text-trust-blue shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                            Funds are allocated across our four core pillars: educational scholarships and books, social welfare relief for vulnerable families, community health camps and medical aid, and sustainable empowerment initiatives in Melvisharam and surrounding areas.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER -->
+    <footer class="bg-trust-navy text-white border-t-4 border-trust-brown">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Brand with exact uncropped logo.jpg -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-14 h-14 bg-white rounded-xl p-1 shrink-0 flex items-center justify-center shadow">
+                            <img
+                                src="logo.jpg"
+                                alt="Visharam Welfare Educational & Charitable Trust Official Logo"
+                                class="w-full h-full object-contain"
+                            />
+                        </div>
+                        <div>
+                            <div class="font-heading font-extrabold text-base sm:text-lg leading-snug">
+                                Visharam Welfare Educational &amp; Charitable Trust (MVS)
+                            </div>
+                            <div class="text-xs font-semibold text-green-300 mt-0.5">
+                                Visharam Welfare Association
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-sky-100/85 leading-relaxed">
+                        Melvisharam, Ranipet District, Tamil Nadu<br>
+                        ESTD : 2024 &bull; Regd.06/2026
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-sky-200 mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm text-sky-100/90">
+                        <li><a href="#home" class="hover:text-green-300 transition-colors">Home</a></li>
+                        <li><a href="#pillars" class="hover:text-green-300 transition-colors">Our Four Pillars</a></li>
+                        <li><a href="#story" class="hover:text-green-300 transition-colors">Our Story &amp; Vision</a></li>
+                        <li><a href="#donate" class="hover:text-green-300 transition-colors">Donate via UPI</a></li>
+                        <li><a href="#faq" class="hover:text-green-300 transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Mission Note -->
+                <div>
+                    <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-sky-200 mb-4">Direct Zero-Fee Support</h4>
+                    <p class="text-sm text-sky-100/85 leading-relaxed mb-4">
+                        Every small monthly contribution helps keep education, healthcare, and community welfare strong for families in Melvisharam.
+                    </p>
+                    <a href="#donate" class="inline-flex items-center gap-2 bg-trust-green hover:bg-trust-darkGreen text-white font-bold text-sm px-5 py-2.5 rounded-xl transition-colors">
+                        <span>Donate Now</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-sky-200/80">
+                <p>&copy; <span id="current-year"></span> Visharam Welfare Educational &amp; Charitable Trust (MVS). All rights reserved.</p>
+                <p>Melvisharam, Ranipet District, Tamil Nadu &bull; Regd.06/2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT: SCROLL ANIMATIONS, UPI DEEP LINK, QR CODE & FAQ
+         ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Dynamic copyright year
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamburgerIcon = document.getElementById('hamburger-icon');
+            const closeIcon = document.getElementById('close-icon');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+                hamburgerIcon.classList.toggle('hidden', !isHidden);
+                closeIcon.classList.toggle('hidden', isHidden);
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                    hamburgerIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
+                });
+            });
+
+            // Toast Notification Helper
+            function showToast(message) {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                toast.className = 'bg-trust-navy text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-trust-green/50 flex items-center gap-2.5 transform transition-all duration-300 translate-y-3 opacity-0';
+                toast.innerHTML = `
+                    <svg class="w-5 h-5 text-green-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>${message}</span>
+                `;
+                container.appendChild(toast);
+                requestAnimationFrame(() => toast.classList.remove('translate-y-3', 'opacity-0'));
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-3');
+                    setTimeout(() => toast.remove(), 300);
+                }, 3000);
+            }
+
+            // Copy page link button
+            const shareBtn = document.getElementById('share-btn');
+            shareBtn.addEventListener('click', () => {
+                const temp = document.createElement('textarea');
+                temp.value = window.location.href;
+                temp.style.position = 'fixed';
+                temp.style.opacity = '0';
+                document.body.appendChild(temp);
+                temp.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Page link copied! Share it with friends & family.');
+                } catch (e) {
+                    showToast('Please copy the URL from your browser bar.');
+                }
+                document.body.removeChild(temp);
+            });
+
+            // Scroll Reveal IntersectionObserver
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // Donation Widget Logic (Strict ₹1 – ₹1,999 validation)
+            const amountPills = document.querySelectorAll('.amount-pill');
+            const customAmountInput = document.getElementById('custom-amount');
+            const amountError = document.getElementById('amount-error');
+            const amountErrorText = document.getElementById('amount-error-text');
+            const upiDonateBtn = document.getElementById('upi-donate-btn');
+            const donateBtnText = document.getElementById('donate-btn-text');
+            const qrImg = document.getElementById('upi-qr-img');
+            const qrAmountLabel = document.getElementById('qr-amount-label');
+
+            function formatINR(num) {
+                return Number(num).toLocaleString('en-IN');
+            }
+
+            function buildUpiUrl(amount) {
+                const params = new URLSearchParams({
+                    pa: TRUST_CONFIG.upiId,
+                    pn: TRUST_CONFIG.payeeName,
+                    am: Number(amount).toFixed(2),
+                    cu: TRUST_CONFIG.currency,
+                    tn: TRUST_CONFIG.defaultNote
+                });
+                return `upi://pay?${params.toString().replace(/\+/g, '%20')}`;
+            }
+
+            function syncPresetPills(valStr) {
+                amountPills.forEach(pill => {
+                    if (pill.getAttribute('data-amount') === valStr) {
+                        pill.classList.add('active');
+                        pill.classList.remove('border-slate-200', 'text-slate-700');
+                    } else {
+                        pill.classList.remove('active');
+                        pill.classList.add('border-slate-200', 'text-slate-700');
+                    }
+                });
+            }
+
+            function updateDonationWidget() {
+                const rawVal = customAmountInput.value.trim();
+                const amount = Number(rawVal);
+
+                // Validate bounds
+                if (!rawVal || isNaN(amount) || amount < 1) {
+                    amountError.classList.remove('hidden');
+                    amountErrorText.textContent = 'Please enter a valid amount between ₹1 and ₹1,999.';
+                    upiDonateBtn.setAttribute('aria-disabled', 'true');
+                    upiDonateBtn.classList.add('opacity-60', 'pointer-events-none');
+                    donateBtnText.textContent = 'Enter Valid Amount';
+                    qrAmountLabel.textContent = '—';
+                    return;
+                }
+
+                if (amount > TRUST_CONFIG.maxAmount) {
+                    amountError.classList.remove('hidden');
+                    amountErrorText.textContent = 'For temporary direct transfers, please enter ₹1,999 or less.';
+                    upiDonateBtn.setAttribute('aria-disabled', 'true');
+                    upiDonateBtn.classList.add('opacity-60', 'pointer-events-none');
+                    donateBtnText.textContent = 'Maximum Limit ₹1,999';
+                    qrAmountLabel.textContent = 'Max ₹1,999';
+                    return;
+                }
+
+                // Valid amount
+                amountError.classList.add('hidden');
+                upiDonateBtn.setAttribute('aria-disabled', 'false');
+                upiDonateBtn.classList.remove('opacity-60', 'pointer-events-none');
+
+                const upiUrl = buildUpiUrl(amount);
+                upiDonateBtn.href = upiUrl;
+                donateBtnText.textContent = `Donate Now via UPI (₹${formatINR(amount)})`;
+                qrAmountLabel.textContent = `₹${formatINR(amount)}`;
+
+                const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&color=004E85&bgcolor=FFFFFF&data=${encodeURIComponent(upiUrl)}`;
+                qrImg.src = qrApiUrl;
+            }
+
+            // Preset pill clicks
+            amountPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    const amt = pill.getAttribute('data-amount');
+                    customAmountInput.value = amt;
+                    syncPresetPills(amt);
+                    updateDonationWidget();
+                });
+            });
+
+            // Custom input typing
+            customAmountInput.addEventListener('input', () => {
+                syncPresetPills(customAmountInput.value.trim());
+                updateDonationWidget();
+            });
+
+            // Desktop notice on click
+            upiDonateBtn.addEventListener('click', () => {
+                const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+                if (!isMobile) {
+                    showToast('On desktop? Scan the QR code with any UPI app!');
+                }
+            });
+
+            // Initialize donation widget
+            updateDonationWidget();
+
+            // FAQ Accordion Logic
+            document.querySelectorAll('.faq-toggle').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const item = btn.closest('.faq-item');
+                    const isOpen = item.classList.contains('open');
+
+                    // Close all others
+                    document.querySelectorAll('.faq-item').forEach(other => {
+                        other.classList.remove('open');
+                        other.querySelector('.faq-toggle').setAttribute('aria-expanded', 'false');
+                    });
+
+                    if (!isOpen) {
+                        item.classList.add('open');
+                        btn.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
